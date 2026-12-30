@@ -1,0 +1,50 @@
+# spongenotes
+
+`spongenotes` is a local note notes / knowledge base app written in pure Rust, that is being developed by you (the AI) according to the following specification:
+
+## Features
+
+- Notes are stored as encrypted markdown files. Name of the file is name of the note and is displayed at the top of the note, editing it edits the name. Everything is stored in a folder specified by the user.
+- All notes are encrypted and protected by a password.
+- A note can link to another note via #note_name or [[note name]]. When a user opens a note and it doesn't exist, it is created automatically.
+- When a note opens, it is opened in view mode, where markdown is rendered. Clicking on any content enters edit mode where you can see and edit syntax-highlighted markdown source. However, if you click and drag to select something, it will remain in view mode for easy copying.
+- Code blocks with syntax highlighting, and a copy button in view mode.
+- Whenever an image is pasted, it should be saved to local storage. Images should display in view mode with the ability to resize them with the mouse (in view mode).
+- LaTeX support.
+- Support for attachments. Unsupported files open with the default application configured for that type of file. Eventually we want to directly support various formats, such as PDFs, with additional note-taking functionality.
+- Clean, modern UI. Light and dark themes.
+- An API to interact with notes programmatically.
+
+## Journal
+
+Journal is a special page that opens when the spongenotes is opened. When you open journal, at the top it shows a note for the current day (e.g. "2026-09-25"), automatically creating it if it doesn't exist. Below it, it shows all previous non-empty daily pages. The pages are separated by a thin vertical line and the date is displayed above the line.
+
+This may be the main page for all the content depending on how user chooses to organize their notes. For example, if you need to save important information, you might just open spongenotes and quickly paste it to today's note. Next day, if you want to add additional information, you can either scroll down to past day and append it here, or paste to the current day. When you want more organization, you create new pages for specific notes by typing in a link with page name.
+
+## Folder structure
+
+User can specify a portable folder where all notes and configs will be saved, and can be loaded on any machine:
+
+- assets: images and attachments
+- pages: markdown files
+- config: app settings
+
+## Technology
+
+**Pure Rust** for both frontend and backend. Dependencies should also be pure Rust whenever possible.
+
+## References
+
+- Logseq (`/home/qq/distrobox/ubuntu/Projects/logseq`) is the main inspiration behind spongenotes. It has the same workflow with a journal page and other notes. The main difference is that Logseq is structured around notes being outlines, while I want a normal markdown editor.
+- Zed (cloned `/home/qq/distrobox/ubuntu/Projects/zed`) is a code editor written entirely in Rust (both frontend and backend).
+
+## Coding guide for AI agents
+
+- You can edit everything except this file (AGENTS.md), this file is written by the user.
+- Everything else in this project has been written by AI agents in previous sessions, and you have full control over all code, dependencies, tooling, style, instructions, etc.
+- Instructions other than this file are not necessarily authoritative (may be outdated or written by older and less capable models). You can revise them if you see fit.
+- Write in your normal style, don't try to explicitly mimic existing style, this can lead to style collapse.
+- You will keep working on this project in future sessions, so ensure maintainability.
+- You should be very proactive with maintaining this project, if you encounter a difficulty, make sure to improve the code or the tooling so that future sessions will not encounter it. This includes improving logging, tests, development documentation, and setting up development tools. It is also completely acceptable to add and change dependencies as well do big rewrites if necessary.
+- You are also responsible for handling git, push your changes to github when you are done.
+- At the current stage of development backwards compatibility with existing notes is not important.
